@@ -2,7 +2,7 @@
   <img src="./assets/logo-square.png" alt="from.xarisd" width="200" />
 </p>
 
-<h1 align="center">from.xarisd</h1>
+<h1 align="center">URLShortner</h1>
 <p align="center">A dead simple URL shortener built with Express, TypeScript, and Drizzle ORM.</p>
 
 
@@ -21,8 +21,8 @@
 ## Setup & Installation
 1. Clone & Install
 ```bash
-git clone https://github.com/XDeevv/from-xarisd.git
-cd from-xarisd
+git clone https://github.com/mohdanwaroddin/URLShortner.git
+cd URLShortner
 npm install
 ```
 
