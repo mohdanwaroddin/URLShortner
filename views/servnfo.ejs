@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Server Info | from.xarisd</title>
+    <link rel="stylesheet" href="/css/styles.css">
+
+    <link rel="shortcut icon" href="/images/favicon.png" type="image/x-icon">
+</head>
+<body class="center-screen container">
+    <div class="card" style="width: 100%; max-width: 500px;">
+        <h2 style="margin-bottom: 2rem;">System Status</h2>
+        
+        <div style="display: flex; justify-content: space-between; border-bottom: 1px solid var(--border); padding: 1rem 0;">
+            <span class="text-muted">Server Status</span>
+            <span style="font-weight: 500;"><%= serverStatus %></span>
+        </div>
+        
+        <div style="display: flex; justify-content: space-between; border-bottom: 1px solid var(--border); padding: 1rem 0;">
+            <span class="text-muted">Database</span>
+            <span style="font-weight: 500;">
+                <%= databaseStatus %>
+            </span>
+        </div>
+        
+        <div style="display: flex; justify-content: space-between; border-bottom: 1px solid var(--border); padding: 1rem 0;">
+            <span class="text-muted">Node Version</span>
+            <span class="code-font"><%= nodeVersion %></span>
+        </div>
+        
+        <div style="display: flex; justify-content: space-between; padding-top: 1rem;">
+            <span class="text-muted">Uptime</span>
+            <span class="code-font"><%= Math.floor(uptime / 60) %>m <%= Math.floor(uptime % 60) %>s</span>
+        </div>
+    </div>
+</body>
+</html>

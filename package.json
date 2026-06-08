@@ -1,0 +1,28 @@
+{
+  "name": "@example/express",
+  "version": "0.0.0",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "dev": "tsx src/server.ts",
+    "type-check": "tsc --build"
+  },
+  "dependencies": {
+    "bcrypt": "^6.0.0",
+    "dotenv": "^16.4.5",
+    "drizzle-orm": "^0.45.2",
+    "ejs": "^5.0.2",
+    "express": "^5.2.1",
+    "express-basic-auth": "^1.2.1",
+    "pg": "^8.20.0"
+  },
+  "devDependencies": {
+    "@types/bcrypt": "^6.0.0",
+    "@types/express": "5.0.0",
+    "@types/node": "^20.19.39",
+    "@types/pg": "^8.20.0",
+    "drizzle-kit": "^0.31.10",
+    "tsx": "^4.21.0",
+    "typescript": "5.8.3"
+  }
+}

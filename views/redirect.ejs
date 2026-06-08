@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Redirecting... | from.xarisd</title>
+    <link rel="stylesheet" href="/css/styles.css">
+
+        <link rel="shortcut icon" href="/images/favicon.png" type="image/x-icon">
+</head>
+<body class="center-screen">
+    <div class="card" style="max-width: 450px; width: 100%; text-align: center;">
+        
+        <% if (locals.error) { %>
+            <div class="error-msg"><%= error %></div>
+        <% } %>
+
+        <% if (locals.requiresPassword) { %>
+            <h2 style="margin-bottom: 0.5rem;">Protected Link</h2>
+            <p class="text-muted" style="margin-bottom: 1.5rem;">Please enter the password to continue.</p>
+            <form method="GET">
+                <input type="password" name="password" class="input" placeholder="Enter password" required autofocus>
+                <button type="submit" class="btn">Unlock Link</button>
+            </form>
+        <% } %>
+
+        <% if (typeof dest !== 'undefined' && dest) { %>
+            <h1 style="margin-bottom: 0.5rem;">Redirecting...</h1>
+            <p class="text-muted" style="margin-bottom: 1.5rem;">Taking you to your destination.</p>
+            <p class="code-font" style="word-break: break-all; font-size: 0.875rem;"><%= dest %></p>
+            
+            <script>
+                window.location.href = "<%- dest %>";
+            </script>
+        <% } %>
+        
+        <% if (!locals.error && !locals.requiresPassword && (typeof dest === 'undefined')) { %>
+            <p class="error-msg">Server Error: No destination URL was provided to the page.</p>
+        <% } %>
+    </div>
+</body>
+</html>

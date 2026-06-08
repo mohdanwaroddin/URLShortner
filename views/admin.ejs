@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Panel | from.xarisd</title>
+    <link rel="stylesheet" href="/css/styles.css">
+    <script src="/js/admin.js" defer></script>
+
+    <link rel="shortcut icon" href="/images/favicon.png" type="image/x-icon">
+</head>
+<body class="container">
+    <header style="margin-bottom: 2rem;">
+        <h1>Admin Panel</h1>
+    </header>
+
+    <div class="card" style="margin-bottom: 3rem;">
+        <h3 style="margin-bottom: 1.5rem;">Create New Short Link</h3>
+        <form action="/admin/create" method="POST" style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 1rem;">
+            <div>
+                <input type="text" name="shortUrl" class="input" placeholder="Short Slug (e.g., portfolio)" required>
+            </div>
+            <div>
+                <input type="url" name="originalUrl" class="input" placeholder="https://example.com" required>
+            </div>
+            <div>
+                <input type="password" name="password" class="input" placeholder="Password (optional)">
+            </div>
+            <div style="grid-column: span 3;">
+                <button type="submit" class="btn" style="width: auto;">Create Link</button>
+            </div>
+        </form>
+    </div>
+
+    <div class="card" style="padding: 1rem 2rem;">
+        <table>
+            <thead>
+                <tr>
+                    <th>Short URL</th>
+                    <th>Destination</th>
+                    <th>Protected</th>
+                    <th style="text-align: right;">Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                <% locals.links.forEach(link => { %>
+                    <tr>
+                        <td class="code-font copy-slug">/<%= link.shortUrl %></td>
+                        <td class="text-muted" style="max-width: 250px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">
+                            <%= link.originalurl || link.originalUrl %>
+                        </td>
+                        <td><%= link.password ? "Yes" : "No" %></td>
+                        <td style="text-align: right;">
+                            <form method="POST" action="/admin/delete/<%= link.id %>" class="delete-form" style="display: inline;">
+                                <button type="submit" class="btn btn-destructive" style="padding: 0.4rem 1rem; font-size: 0.875rem;">Delete</button>
+                            </form>
+                        </td>
+                    </tr>
+                <% }) %>
+            </tbody>
+        </table>
+    </div>
+</body>
+</html>
